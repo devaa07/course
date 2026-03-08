@@ -1,0 +1,10 @@
+snapshots:
+  - name: scd_raw_listings_snapshot
+    description: "Snapshot of the scd_raw_listings table for historical analysis."
+    relation: source('airbnb', 'listings')
+    config:
+      unique_key: id
+      strategy: timestamp
+      updated_at: updated_at
+      hard_deletes: invalidate
+      
